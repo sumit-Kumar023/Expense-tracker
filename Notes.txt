@@ -109,3 +109,6 @@ Imprtant : Common user pattern
 
 Lecture : Making chnages to existing code
 
+- Adding Image as Context
+
+Lecture : Context Window Management  
