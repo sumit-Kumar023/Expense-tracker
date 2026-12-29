@@ -1,0 +1,111 @@
+# Agentic coding using claude code : AI assisted coding 
+> Agentic Coding : is a software development approach where autonmous AI agents plans, edit files, run command, test code and fix errors in loop with minimal human intervention.
+- Instead of waiting for line-by-line prompts or single-snippet autocomplete, an agent takes a high-level goal and works across a repository using tools like file search, terminal execution, and test runners.
+> vibe Coding : is a modern software development approach where a person relies heavily on AI - to run and fix the code while you focus on the product's look, feel, and behaviour rather than reading every line of code.
+
+> Vibe Coding  vs Agentic Coding
+- Feature	             Vibe Coding	                                           Agentic Coding
+- Primary                Focus	Speed, creative flow, and immediate results  	   Structured planning, verification, and reliability
+- Code Review	         Minimal; you judge by whether the app works	           High; you review plans, diffs, and architecture
+- Testing & Guardrails	 Ad-hoc manual testing as you go	                       Automated tests, linters, and repo rules (AGENTS.md)
+- Best Fit	             Prototypes, weekend projects, personal tools	           Production apps, team repositories, complex systems
+
+- In this course(campusX), we build a expense tracking system(deployment) using claude code
+
+> Why Claude Code ? 
+- Best raw coding intelligence.
+- Best long context handling
+- Better at refactoring & architecture
+- Agentic Capavilities
+- It behaves like a senior engineer
+
+> Setup Claude Code : 
+- Paid Version : 
+1. Make a claude account on claude.ai (or upgrade your plan)
+2. Download claude claude from chrome
+3. Run the command to install claude : irm https://claude.ai/install.ps1 | iex - in powershell.
+4. Go to project folder and then run 
+- Free Version : using ollama
+1. Download ollama first : irm https://ollama.com/install.ps1 | iex (in powershell)
+   [Check version -> ollama --version]
+2. Go to your project folder(open with powershell) : cd path\to\your\project
+3. Run the comamnd : ollama launch claude 
+4. select model : local model(free - download) and cloud model(paid)
+5. USE IT
+---------
+Type plain requests, for example:
+ 
+- explain this codebase
+- add input validation to my FastAPI endpoint
+- fix the bug in app.py
+It asks permission before editing files or running commands.
+Approve each one, or allow it for the session
+6. USEFUL COMMANDS INSIDE CLAUDE CODE
+-------------------------------------
+/help    list all commands
+/model   switch models
+/clear   reset the conversation
+/exit    quit
+
+8. SWITCHING MODELS LATER
+-------------------------
+Exit with /exit, run "ollama launch claude" again, and pick a
+different model from the menu.
+ 
+Shortcut (if your Ollama version supports it):
+ 
+    ollama launch claude --model glm-5.3-flash:cloud
+
+9. Delete a downloaded model : It depends on where the model came from. Here are the common cases:
+-  ollama 
+ollama list              # see downloaded models
+ollama rm llama3.2       # delete one by name
+-  Hugging face 
+pip install -U "huggingface_hub[cli]"
+huggingface-cli delete-cache 
+
+Lecture-2 :  Slash Command 
+- Slash commands are shrtcuts use inside a claude code session and lets you to control the session or context, starting with /, that triggers a specific predefined action|prompt or workflow instantly - without writing out a full prompt.
+- A session is a conversationwith claude code - everything from when you run claude to when you type /exit. it has uniuq ID, captures message history, all files read, all tools results and current working directly. 
+- Sessions are saved automativcaly to ~/.claude/projects/ and can be resumed at any time, even after cosing the terminal.
+- To see session history run command : claude -r
+- Types : Built-in and Custom
+- Some popular built-in command :
+/help — Show available commands and usage info.
+/clear — Clear the current conversation history and start fresh (useful when switching tasks to save tokens).
+/compact — Summarize the conversation so far to free up context window space while keeping key details. (You can also pass instructions, e.g., /compact focus on the API refactor.)
+/init — Create a CLAUDE.md file in your project root with instructions and context about your codebase.
+/cost — Display token usage and cost for the current session.
+/model — Switch between Claude models during a session.
+/resume - to switch between session or see session history
+/rename [name] - rename 
+/status — Show account, model, and session status.
+/review — Request a code review of your current changes or a PR.
+/memory — Edit your CLAUDE.md memory files.
+/mcp — Manage connected Model Context Protocol (MCP) servers.
+/config — View or update Claude Code configuration settings.
+/logout or /login - For login or logout from claude account
+/exit (or /quit) — Exit Claude Code.
+/permissions : opens the interactive menu to view, add, edit, or remove tool permission rules for your session or project(allow, deny, ask scope)
+/theme : to change terminal style
+/voice : for voive prompting
+
+Note : ! for shell mode and / for commands and /btw for side question
+
+- How to use session ? 
+1. One session for one task and rename according to task.
+2. Commit frequently wiyhin a session.
+3. Use /btw for quick or side question.
+4. Export a session before a big refactor
+
+- Models in Claude code :
+1. Opus : Most powerful and expensive and used for complex programming.
+2. Sonnet : default - best for speed, quality and everday task.
+3. Haiku : fastest and cheapest. Use for simple, repetitive, or expoloratory taks(not deep reSONING). 
+Imprtant : Common user pattern 
+1, Opus for Planning Phase(architecture, writing specs, making deccisison) then swicth to(/model)
+2. Sonnet for the implementation phase(for reliable code generation)
+
+
+Lecture : Making chnages to existing code
+
