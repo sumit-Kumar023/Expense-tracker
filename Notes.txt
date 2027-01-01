@@ -13,11 +13,23 @@
 - In this course(campusX), we build a expense tracking system(deployment) using claude code
 
 > Why Claude Code ? 
+Claude Code is an agentic coding tool that understands your codebase, edits your files, runs commands, and integrates with your existing developer tools to help you get things done faster. 
+It's available in your terminal, Visual Studio Code, the Claude Desktop app, on the web, and in JetBrains IDEs.
 - Best raw coding intelligence.
 - Best long context handling
 - Better at refactoring & architecture
 - Agentic Capavilities
 - It behaves like a senior engineer
+
+> Claude Code vs Claude : 
+Unlike Claude.ai, Claude Code has direct access to your files, your terminal, and your entire codebase. Instead of copying and pasting code back and forth, it goes in and does the work itself.
+The key differentiator is that Claude Code works as an AI Agent.
+- Agent : An AI Agent is software that can interact with its environment and perform actions to complete a defined goal.
+
+> How Claude Code Works : Agentic Loop 
+  Enter Prompt -> Claude gather Context -> Execute Action -> Verfies the results -> Wait for next prompt
+
+> Compoennt of Claude Code : 1. Context 2. Tools 3. Permissions(mode like plan, auto, mannual ... use Shift + Tab for changine permission mode)
 
 > Setup Claude Code : 
 - Paid Version : 
@@ -102,13 +114,114 @@ Note : ! for shell mode and / for commands and /btw for side question
 1. Opus : Most powerful and expensive and used for complex programming.
 2. Sonnet : default - best for speed, quality and everday task.
 3. Haiku : fastest and cheapest. Use for simple, repetitive, or expoloratory taks(not deep reSONING). 
-Imprtant : Common user pattern 
+
+> Explore -> Plan -> Code -> Commit Workflow : 
+- Explore & Plan : The fastest way to handle these first two steps is with Plan Mode. In plan mode, Claude can't edit files. It reads files and runs shell commands to explore, gathering information about how it will tackle the implementation.
+- Code : Once the plan looks good, select one of the "Yes" options to accept it and let Claude work through the list items. The option you pick sets your permission mode. One has Claude ask you before each edit. The other runs in auto mode with a background safety check screening most actions, or auto-accepts file edits if auto mode isn't available to you.
+  Tips to make coding phase smoother : 1. Define Success Criteria 2. Add tools
+- Commit : Once you've tested the changes yourself and are happy with the results, it's time to push your code. Before you commit, run a subagent code reviewer to look at your work. A subagent gets a fresh pair of eyes on the codebase — it doesn't carry the bias the main agent might have from the session.
+> Common user pattern 
 1, Opus for Planning Phase(architecture, writing specs, making deccisison) then swicth to(/model)
 2. Sonnet for the implementation phase(for reliable code generation)
 
 
-Lecture : Making chnages to existing code
-
+Lecture-1 : Making chnages to existing code
 - Adding Image as Context
 
-Lecture : Context Window Management  
+Lecture-2 : Context Window Management  
+- Context Window : is the amount of information(in tokens) that a model like claude code can see and remember at one time while understanding and generating a reponse.
+  [Think of it as the model's working memory]
+  Whenever you enter a prompt, Claude reads a file, runs a tool call, or receives a tool call result, it's all adding to the context window. Since there's a finite amount of space, it becomes important to optimize how you use it.
+- Why Context window matters : 
+  It affact cost
+  It shapes how you should structure your workflow
+  Response quality degrades as context fills up.
+- What happens when context fills up : As the context window fills up, Claude Code automatically compacts it. Compaction summarizes important details and removes unnecessary tool call results to free up space
+- Some commands : 
+  /context - To check the state and usage of context window
+  /autocomapct : compaction triggers automatically by calude code
+  /compact - To compact everything of current session(summarizes your conversation history so far to free up context window space while keeping the essential details, decisions, and code state intact.)
+  /comapct [prompt for extra instruction] - Focused compact
+  /clear or start a new session - wipes the current conversation history and starts a completely fresh context window—without exiting Claude Code.
+- When to use which : 
+  Use /compact when you are working on specific feature and running up against context limit but need to continue so to keep context relevant
+  Use /clear when you want to start a new feature and don't want previous conversation to introduce bias into something new. For things you want Claude to remember across sessions, put them in your CLAUDE.md file so it doesn't have to rediscover things from scratch.
+  Use a subagents for the next task
+- Some Important Points :
+  Claude code has a context window of 200k tokens
+  Each new session starts with fresh context window.
+  Tokens are consumed by both both user messages and Claude's replies.
+  Every request to claude sends the entire conversation fom scratch.(as claude or models don't have their own memory).see image : token_usage.png
+  Subagents get their own isolated context window completely separate from the main session and subagents return only summanry to main context not their full working history.
+  see image : context_window.png  
+- Some best practices for context window managment : 
+  One session per feature
+  Write focused and specific prompt
+  Use subagents for isolated or exploratory work
+  Use .claudeignore to keep irrelevant files out
+
+> Lecture : Claude.md file : One of the most important feature in claude code is the claude.md file. 
+- What problem it solves ? 
+  LLM do not have memory, hence claude can't remember things from prev sessions so need to repeat instrcution across sessions.
+  It has to re-explore your codebase, figure out what dependencies are needed, and understand what features are already implemented
+  CLAUDE.md solves this. It's a Markdown file you add to the root of your project, and Claude Code reads it automatically every time you start a session. 
+  Think of it as an onboarding script for your codebase. The contents of the CLAUDE.md file are appended to your prompt.
+- Definition : Claude.md is a project-level instruction file used by claude code to huide how it behaves while working on your codebase.
+  Think of it as persisitent system prompt for your project.
+- Ways to create CLAUDE.md file 
+1. Manually : Run /memory to open and edit your ClAUDE.md file firecyly from CLI
+2. Auto-generate : Run /init inside claude to scan your repo and generate a starter CLAUDE.md
+- Content of CLAUDE.md file : 
+  Project Context - About the project
+  Architecture - Specify project folder Architecture
+  Code style - How should code look like
+  Prefered library and frameworks : About the frameworks and library specification, 
+  Commands - For running, testing and mainiting th project
+  Critical rules - Highlight crictal warning, edge cases and things to avoid like : don't modify db.py, do not auto generate UUIDs
+
+- .claude Folder : 
+
+> Lecture : Spec Driven Development in Claude Code 
+- The Problem : Vibe Coding - Modern Style of programming where instead of carefully planning everything upfront, you build software by interacting with an AI assistant in a fast, conversational, and experimental way i.e prompting Claude back-and-forth.
+  Example : Prompt = Build me user auth system, Now problem model assumes everything on its own like which framework, jwt or session, password rules, scalability etc
+  You get code fast but it may not be the right code, you end up in a loop of correction and patches.
+- The Solution : Spec-Driven Development : A software devlopemnt approach where a detailed specification document is written before any code is written.
+  Spec acts as the single of source of truth for what the system do and all development flows from it. 
+- Components of Spec file : 1. Problem Statement 2. Functional Requirements 3. API contracts(i/p, o/p, data shapes) 4. Constraints 5. Edge Cases and error handling 6. Acceptance criteria 
+- Practical example with Prompts-way1 : 
+  Generate the spec via interview : "I want to build [describe feature]. Do not write any code yet. Interview me one question at a time about problem, requirements, edge cases, data flow, constraints and acceptance criteria. Once we're aligned, write the full technical spec to specs/[feature].md."
+  Create the implementation plan  : "Read @specs/[feature].md and our existing repo structure. Break this down into small, testable implementation steps and save them to specs/[feature]-tasks.md."
+  Execute against the spec : "Implement Task 1 from @specs/[feature]-tasks.md, following all requirements in @specs/[feature].md. Run the relevant tests when done and check off the task."
+  Verify compliance : "Review our git diff against @specs/[feature].md. List any missing acceptance criteria, unhandled edge cases, or deviations from the spec."
+- Practical example with Prompts-way2 : 
+  Problem Statement : As users interact with application, they create multiple conversation over time. However, there is currently no easy way to revisit or continue past chats.
+  Functional Requirements : The system should 1. Dispaly a sidebar showing a list of past chats 2. highlight the active chat 3. Show chats in order 4. utomatically generate the title from the user
+  API Contract : User Action = When user clicks on the chat, Output = Open the selected chat in the main chat and siplay full converstaion and messges in order.
+  Constraint : 1. The sidebar should load quickly(with in 1 second) 2. Titles should be short and readable 3. sidebar should be responsive
+  Edge Cases and Error Handling : 1. No previous chat exist 2. Multiple chats with similar titiles 3. System fail to load chat
+  Acceptance Criteria : Feature should fulfil these criteria : 1. Use can see list of their past chats 2. Use and lcik and reopen any chat 3. correct conversation is showed everytime 4. Empry and error states are handled properly
+- Spec Driven Devlopment Flow : Spec->Review->Design->Review->Tasks->Build->Validate
+  After prepearing spec doc(what and why) and after reviewing prepares the technical design doc(How -> Includes techstack, system design)
+  After reveiwing technical design doc, prepares implementation plan doc(set of tasks in order) and Execute the task(build) and then validate. 
+- See Image spec_driven_flow.png(complete spec driven devlopment flow)
+
+> Lecture : Plan Mode in Claude Code 
+- Goal|Feature = Setup database for the project(setup tables, fill summy data, setup database files)
+- Note : We flow spec driven devlopment flow 
+- Instruction we follow to accomplish this feature : 
+1. Start a new session
+2. Rename the session to 'database setup'
+3. Pull the most recent code - 'git pull origin main'
+4. Create and Switch to new branch - git checkout -b feature/database-setup.md 
+5. Create spec document
+6. Review the spec document
+7. Save the spec document in .claude/specs folder by the name 01-database-setup.md
+8. Enter Plan mode and create a plan based on the spec document
+   Read .claude/specs/01-database-setup.md and the existing database/db.py nad app.py, then generate an implemenatation plan.
+   Save this plan to .claude/plans/01-database-setup.md 
+9. Implement the plan - review edits manually 
+10. validate the implemenatation against the spec document
+11. Iterate if required
+
+
+
