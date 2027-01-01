@@ -222,6 +222,10 @@ Lecture-2 : Context Window Management
 9. Implement the plan - review edits manually 
 10. validate the implemenatation against the spec document
 11. Iterate if required
+12. Commit the changes : git add . and git commit -m ""
+13. Push the code to github : git push origin feature/database-setup
+14. Create and merge the PR 
+15. Checkout to the main branch - git 
 
 
 
