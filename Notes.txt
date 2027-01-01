@@ -206,7 +206,8 @@ Lecture-2 : Context Window Management
 - See Image spec_driven_flow.png(complete spec driven devlopment flow)
 
 > Lecture : Plan Mode in Claude Code 
-- Goal|Feature = Setup database for the project(setup tables, fill summy data, setup database files)
+- Plan Mode(/plan) puts the agent into read-only, research-and-architect state. It can inspect your repository, search files, and run read-only analysis, but it cannot edit files or run destructive shell commands until you approve the plan and switch modes.
+- Goal|Feature = Setup database for the project(setup tables, fill summy data, setup database files).
 - Note : We flow spec driven devlopment flow 
 - Instruction we follow to accomplish this feature : 
 1. Start a new session
@@ -217,8 +218,7 @@ Lecture-2 : Context Window Management
 6. Review the spec document
 7. Save the spec document in .claude/specs folder by the name 01-database-setup.md
 8. Enter Plan mode and create a plan based on the spec document
-   Read .claude/specs/01-database-setup.md and the existing database/db.py nad app.py, then generate an implemenatation plan.
-   Save this plan to .claude/plans/01-database-setup.md 
+   Prompt : Read .claude/specs/01-database-setup.md and the existing database/db.py nad app.py, then generate an implemenatation plan.Save this plan to .claude/plans/01-database-setup.md 
 9. Implement the plan - review edits manually 
 10. validate the implemenatation against the spec document
 11. Iterate if required

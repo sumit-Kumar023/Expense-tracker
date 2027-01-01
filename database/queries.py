@@ -56,9 +56,24 @@ def insert_expense(user_id, amount, category, expense_date, description):
     return expense_id
 
 
+def _is_valid_date(val):
+    if not val:
+        return False
+    try:
+        datetime.strptime(val, "%Y-%m-%d")
+        return True
+    except (ValueError, TypeError):
+        return False
+
+
 def _build_date_filter(date_from, date_to):
-    if date_from and date_to:
+    from_ok = _is_valid_date(date_from)
+    to_ok = _is_valid_date(date_to)
+    if from_ok and to_ok:
         return "AND date BETWEEN ? AND ?", [date_from, date_to]
+    if date_from and date_to:
+        # Both bounds given but one is malformed: match nothing, don't leak data.
+        return "AND 1 = 0", []
     return "", []
 
 
