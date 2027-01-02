@@ -225,7 +225,33 @@ Lecture-2 : Context Window Management
 12. Commit the changes : git add . and git commit -m ""
 13. Push the code to github : git push origin feature/database-setup
 14. Create and merge the PR 
-15. Checkout to the main branch - git 
+15. Delete the feature branch : git branch -D feature/database-setup
+16. Checkout|Switch to the main branch : git checkout main
+17. Pull the latest code to our workplace : got pull origin main
+- Plan Mode Best Practice : 
+1. Model Selection : Use opus model for plan mode for implementing complex feature or complex repo.
+2. Extendeed thinking : for compelx prompt or question or feature(to set use /config to enable extended thinking mode)
+3. Effort level : High for complex Task
+4. Ultraplan : Superior alternative of plan mode (in opus only)
+
+> Lecture : Custom Slash Command 
+- In claude code, custome slash commands are simply Markdown (.md) files that act as reusable prompt templates. Instead of retyping your Spec-Driven Development prompts every time, you save them once and invoke them with /command-name.
+- Types of custom slash command : depends on where we saved them 
+1. Project-level (shared with your repo): .claude/commands/<name>.md
+(Invoke as /<name> inside that project.)
+2. Global / User-level (available in all projects): ~/.claude/commands/<name>.md
+(On Windows: C:\Users\<YourName>\.claude\commands\<name>.md)
+- Examples : 
+1. /review - runs a code review checklist on the current file
+2. /commit - generate a hit commit message based on staged changes
+3. /test - runs the test suite and annalyze any failures
+4/ /security-scan - scans the codebase for common vulnerabilites like sql injection or exposed credentials.
+- Creating First Slash command : 
+1. /seed-user - to add dummy user in our db 
+2. /seed-expense - to add a dummy expesne for a user
+3. /create-spec - to create a spec file for the next spendly feature
+
+> Lecture : claude Code Skills 
 
 
 
